@@ -33,12 +33,15 @@
       <nav class="nav-list" id="sidebar-nav"></nav>
 
       <div class="sidebar-footer">
-        <button class="btn btn-primary btn-sm" id="btn-install-side" type="button" style="width:100%;">📲 Thêm ra MH chính</button>
+        <button class="btn btn-outline btn-sm" id="btn-install-side" type="button" style="width:100%;">
+          <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>
+          <span>Thêm ra MH chính</span>
+        </button>
         <div class="quick-toggles">
-          <button class="icon-chip" id="btn-theme-side" type="button">🌙 Tối</button>
-          <button class="icon-chip" id="btn-font-side" type="button">A+</button>
+          <button class="icon-chip" id="btn-theme-side" type="button" aria-label="Đổi giao diện sáng tối"></button>
+          <button class="icon-chip" id="btn-font-side" type="button" aria-label="Đổi cỡ chữ">A+</button>
         </div>
-        <div>Miễn phí · Hoạt động offline (PWA)</div>
+        <div>Miễn phí · Offline (PWA)</div>
         <div>© 2026 Nguyễn Đức Ngọc</div>
       </div>
     </aside>
@@ -53,9 +56,12 @@
         </div>
       </div>
       <div class="btn-row" style="gap:6px;align-items:center;">
-        <button class="btn btn-primary btn-sm" id="btn-install-mob" type="button" style="padding:0 10px;min-height:34px;font-size:0.74rem;border-radius:999px;">📲 Cài app</button>
-        <button class="circle-btn" id="btn-font-mob" type="button" aria-label="Chữ lớn" style="width:36px;height:36px;font-size:0.78rem;font-weight:700;">A+</button>
-        <button class="circle-btn" id="btn-theme-mob" type="button" aria-label="Đổi giao diện sáng tối" style="width:36px;height:36px;font-size:0.95rem;">🌙</button>
+        <button class="mob-install-btn" id="btn-install-mob" type="button" aria-label="Thêm ra màn hình chính">
+          <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v1a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1"/></svg>
+          <span>Cài app</span>
+        </button>
+        <button class="circle-btn sm" id="btn-font-mob" type="button" aria-label="Chữ lớn">A+</button>
+        <button class="circle-btn sm" id="btn-theme-mob" type="button" aria-label="Đổi giao diện sáng tối"></button>
       </div>
     </header>
 
@@ -81,11 +87,13 @@
             <div class="brand-sub">Toàn màn hình · Offline · Miễn phí</div>
           </div>
         </div>
-        <button class="circle-btn" id="install-close" type="button" aria-label="Đóng" style="width:36px;height:36px;font-size:1.1rem;">✕</button>
+        <button class="circle-btn sm" id="install-close" type="button" aria-label="Đóng">
+          <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
       </div>
       <div id="install-body" class="modal-body"></div>
       <div class="modal-foot">
-        <button class="btn btn-outline btn-sm" id="install-copy" type="button" style="flex:1;">📋 Sao chép link</button>
+        <button class="btn btn-outline btn-sm" id="install-copy" type="button" style="flex:1;">Sao chép liên kết</button>
         <button class="btn btn-primary btn-sm" id="install-action" type="button" style="flex:1;">Đã hiểu</button>
       </div>
     </div>

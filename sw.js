@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lichviet-pro-pages-v2';
+const CACHE_NAME = 'lichviet-pro-pages-v3';
 const ASSETS = [
   './',
   './index.html',

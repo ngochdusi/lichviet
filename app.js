@@ -1793,12 +1793,36 @@ const state = {
   weatherError: '',
 };
 
+const ICONS = {
+  today: '<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor" stroke="none"/></svg>',
+  month: '<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14h2M14 14h2M8 17.5h2M14 17.5h2"/></svg>',
+  convert: '<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h13l-3.5-3.5M17 16H4l3.5 3.5"/></svg>',
+  events: '<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg>',
+  utils: '<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg>',
+  moon: '<svg class="ui-ico sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>',
+  sun: '<svg class="ui-ico sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+  clock: '<svg class="ui-ico sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  info: '<svg class="ui-ico sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
+  spark: '<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M3 12h3M18 12h3"/><circle cx="12" cy="12" r="3.2"/></svg>',
+  flame: '<svg class="ui-ico sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2 3.5 5 5.5 5 9a5 5 0 0 1-10 0c0-2 1-4 2.5-5.5C9.5 8 10 9 11 9.5 11 7 11.2 4.8 12 3Z"/></svg>',
+  gift: '<svg class="ui-ico sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7M12 8v13"/></svg>',
+  note: '<svg class="ui-ico sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>',
+  book: '<svg class="ui-ico sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>',
+  cloud: '<svg class="ui-ico sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H7a4 4 0 0 1-.8-7.9A5.5 5.5 0 0 1 17 10a3.5 3.5 0 0 1 .5 9Z"/></svg>',
+  rings: '<svg class="ui-ico sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.5" cy="13" r="5"/><circle cx="14.5" cy="11" r="5"/></svg>',
+  lantern: '<svg class="ui-ico sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="6" width="10" height="12" rx="4"/><path d="M9 3h6M9 21h6M12 3v3M12 18v3"/></svg>',
+  sliders: '<svg class="ui-ico sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>',
+  download: '<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v1a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1"/></svg>',
+  share: '<svg class="ui-ico sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0-12L8 7m4-4 4 4"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>',
+  plusBox: '<svg class="ui-ico sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>',
+};
+
 const NAV_ITEMS = [
-  { id: 'today', icon: '📅', label: 'Hôm nay' },
-  { id: 'month', icon: '🗓️', label: 'Lịch tháng' },
-  { id: 'convert', icon: '🔄', label: 'Đổi ngày' },
-  { id: 'events', icon: '🕯️', label: 'Giỗ & Note' },
-  { id: 'utils', icon: '🏮', label: 'Tiện ích' },
+  { id: 'today', icon: ICONS.today, label: 'Hôm nay' },
+  { id: 'month', icon: ICONS.month, label: 'Lịch tháng' },
+  { id: 'convert', icon: ICONS.convert, label: 'Đổi ngày' },
+  { id: 'events', icon: ICONS.events, label: 'Nhắc nhớ' },
+  { id: 'utils', icon: ICONS.utils, label: 'Tiện ích' },
 ];
 
 const root = document.getElementById('app-root');
@@ -1828,15 +1852,14 @@ function saveNotes() {
 function applyPrefs() {
   document.documentElement.setAttribute('data-theme', state.settings.theme === 'dark' ? 'dark' : 'light');
   document.documentElement.setAttribute('data-large', state.settings.largeText ? 'true' : 'false');
-  const tLabel = state.settings.theme === 'dark' ? '☀️ Sáng' : '🌙 Tối';
-  const tIcon = state.settings.theme === 'dark' ? '☀️' : '🌙';
+  const isDark = state.settings.theme === 'dark';
   const fLabel = state.settings.largeText ? 'A-' : 'A+';
   const sideTheme = document.getElementById('btn-theme-side');
   const mobTheme = document.getElementById('btn-theme-mob');
   const sideFont = document.getElementById('btn-font-side');
   const mobFont = document.getElementById('btn-font-mob');
-  if (sideTheme) sideTheme.textContent = tLabel;
-  if (mobTheme) mobTheme.textContent = tIcon;
+  if (sideTheme) sideTheme.innerHTML = `${isDark ? ICONS.sun : ICONS.moon} <span>${isDark ? 'Sáng' : 'Tối'}</span>`;
+  if (mobTheme) mobTheme.innerHTML = isDark ? ICONS.sun : ICONS.moon;
   if (sideFont) sideFont.textContent = fLabel;
   if (mobFont) mobFont.textContent = fLabel;
 }
@@ -1863,18 +1886,10 @@ function renderNav() {
   });
 }
 
-function seasonPetalsHtml(lunarMonth, solarMonth) {
+function seasonPetalsHtml(lunarMonth) {
   if (!state.settings.seasonalEffects) return '';
-  let glyphs = ['🍃', '✨'];
-  if (lunarMonth === 12 || lunarMonth === 1 || lunarMonth === 2) glyphs = ['🌸', '🌼', '✨'];
-  else if (lunarMonth === 8) glyphs = ['🏮', '🌕', '✨'];
-  else if (solarMonth === 9) glyphs = ['🌟', '✨'];
-  return `<div class="season-layer">${Array.from({ length: 6 }, (_, i) => {
-    const left = 8 + i * 16;
-    const dur = 5.5 + i * 1.1;
-    const delay = i * 0.8;
-    return `<span class="season-petal" style="left:${left}%;animation-duration:${dur}s;animation-delay:${delay}s;">${glyphs[i % glyphs.length]}</span>`;
-  }).join('')}</div>`;
+  if (lunarMonth !== 12 && lunarMonth !== 1 && lunarMonth !== 8) return '';
+  return `<svg aria-hidden="true" viewBox="0 0 120 120" style="position:absolute;top:0;right:0;width:88px;height:88px;opacity:0.09;color:var(--primary);pointer-events:none;" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="96" cy="24" r="32"/><circle cx="96" cy="24" r="22"/><circle cx="96" cy="24" r="12"/><path d="M64 24h64M96 -8v64"/></svg>`;
 }
 
 function renderToday() {
@@ -1912,7 +1927,7 @@ function renderToday() {
     <section class="bloc-card">
       <div class="bloc-head">
         <span class="num">THÁNG ${pad2(sel.month)} · NĂM ${sel.year}</span>
-        <span class="bloc-badge">${astro.dayQuality.isHoangDao ? '★ ' : '• '}${escapeHtml(astro.dayQuality.label)}</span>
+        <span class="bloc-badge">${escapeHtml(astro.dayQuality.label)}</span>
       </div>
       <div class="bloc-body">
         ${seasonPetalsHtml(lunar.month, sel.month)}
@@ -1937,25 +1952,25 @@ function renderToday() {
     </section>
 
     <section class="countdown">
-      <div style="font-size:1.9rem;">🧧</div>
+      <div class="countdown-ico">${ICONS.spark}</div>
       <div style="flex:1;">
-        <div style="font-weight:700;color:var(--accent);">${tet.isTetDay ? `Chúc mừng năm mới ${tet.lunarYear}!` : `Đếm ngược Tết Nguyên Đán ${tet.lunarYear}`}</div>
+        <div style="font-weight:700;color:var(--text);font-size:0.94rem;">${tet.isTetDay ? `Chúc mừng năm mới ${tet.lunarYear}` : `Đếm ngược Tết Nguyên Đán ${tet.lunarYear}`}</div>
         <div class="page-sub num">Mùng 1 Tết: ${pad2(tet.solar.day)}/${pad2(tet.solar.month)}/${tet.solar.year}</div>
       </div>
       <div class="countdown-box">
         <div class="countdown-num num">${tet.daysUntil}</div>
-        <div style="font-size:0.68rem;">ngày</div>
+        <div style="font-size:0.68rem;opacity:0.9;">ngày</div>
       </div>
     </section>
 
     ${!isStandaloneApp() ? `
     <section class="install-cta-banner">
-      <div style="font-size:1.55rem;">📲</div>
+      <div class="install-cta-ico">${ICONS.download}</div>
       <div style="flex:1;min-width:0;">
-        <div style="font-weight:700;color:var(--primary);font-size:0.9rem;">Thêm Lịch Việt Pro ra màn hình chính</div>
-        <div class="page-sub" style="font-size:0.78rem;">Mở nhanh toàn màn hình như app thật trên iPhone & Android</div>
+        <div style="font-weight:600;color:var(--text);font-size:0.88rem;">Thêm ra màn hình chính</div>
+        <div class="page-sub" style="font-size:0.76rem;">Mở nhanh toàn màn hình trên iPhone & Android</div>
       </div>
-      <button class="btn btn-primary btn-sm" id="btn-install-banner" type="button">Hướng dẫn</button>
+      <button class="btn btn-outline btn-sm" id="btn-install-banner" type="button">Cài đặt</button>
     </section>` : ''}
 
     ${upcoming.length ? `
@@ -1966,7 +1981,7 @@ function renderToday() {
       </div>
       ${upcoming.map(({ event, next }) => `
         <div class="info-row">
-          <span>${event.category === 'gio' ? '🕯️' : '🎂'} ${escapeHtml(event.title)}</span>
+          <span>${event.category === 'gio' ? ICONS.flame : ICONS.gift} ${escapeHtml(event.title)}</span>
           <span class="info-val primary-text num">${pad2(next.day)}/${pad2(next.month)} (${next.daysUntil === 0 ? 'Hôm nay' : `còn ${next.daysUntil} ngày`})</span>
         </div>
       `).join('')}
@@ -1983,17 +1998,17 @@ function renderToday() {
     </section>
 
     <section class="card">
-      <h2 style="font-size:1.05rem;">⏰ Giờ Hoàng Đạo & Hắc Đạo</h2>
+      <h2 style="font-size:1rem;display:flex;align-items:center;gap:6px;">${ICONS.clock}<span>Giờ Hoàng Đạo & Hắc Đạo</span></h2>
       <div class="hours-grid">
         ${astro.hours.map((h) => `
           <div class="hour-cell ${h.isHoangDao ? 'good' : 'bad'} ${h.chiIndex === currentChi ? 'now' : ''}">
             <div class="hour-top"><span>${escapeHtml(h.chiName)}</span><span class="dot ${h.isHoangDao ? 'good' : 'bad'}"></span></div>
             <div class="num" style="font-size:0.74rem;color:var(--text-sec);">${h.range}</div>
-            <div class="${h.isHoangDao ? 'good-text' : ''}" style="font-size:0.74rem;font-weight:700;">${h.isHoangDao ? 'Hoàng đạo' : 'Hắc đạo'}</div>
+            <div class="${h.isHoangDao ? 'good-text' : ''}" style="font-size:0.74rem;font-weight:600;">${h.isHoangDao ? 'Hoàng đạo' : 'Hắc đạo'}</div>
           </div>
         `).join('')}
       </div>
-      <div class="ref-badge">ℹ️ Thông tin tham khảo theo truyền thống / quan niệm dân gian</div>
+      <div class="ref-badge">${ICONS.info}<span>Thông tin tham khảo theo truyền thống / quan niệm dân gian</span></div>
     </section>
   `;
 
@@ -2093,8 +2108,8 @@ function renderMonth() {
         <span class="chip" style="background:${selAstro.dayQuality.isHoangDao ? 'var(--good-soft)' : 'var(--bad-soft)'};color:${selAstro.dayQuality.isHoangDao ? 'var(--good)' : 'var(--bad)'};">${escapeHtml(selAstro.dayQuality.label)}</span>
       </div>
       <div class="page-sub" style="margin-top:8px;">Ngày ${escapeHtml(selCC.day.name)} · Tháng ${escapeHtml(selCC.month.name)} · Tiết ${escapeHtml(selTerm.name)} · Trực ${escapeHtml(selAstro.truc.name)}</div>
-      ${selHol.map((h) => `<div class="preview-box" style="margin-top:8px;background:var(--primary-soft);color:var(--primary);font-weight:600;">🏮 ${escapeHtml(h.name)}</div>`).join('')}
-      ${selEvents.map((e) => `<div class="preview-box" style="margin-top:8px;">${e.category === 'gio' ? '🕯️' : '🎂'} ${escapeHtml(e.title)}</div>`).join('')}
+      ${selHol.map((h) => `<div class="preview-box" style="margin-top:8px;background:var(--primary-soft);color:var(--primary);font-weight:600;">${escapeHtml(h.name)}</div>`).join('')}
+      ${selEvents.map((e) => `<div class="preview-box" style="margin-top:8px;display:flex;align-items:center;gap:6px;">${e.category === 'gio' ? ICONS.flame : ICONS.gift}<span>${escapeHtml(e.title)}</span></div>`).join('')}
     </section>
   `;
 
@@ -2278,9 +2293,9 @@ function renderEvents() {
     </div>
 
     <div class="seg">
-      <button type="button" class="${tab === 'gio' ? 'active' : ''}" data-etab="gio">🕯️ Ngày giỗ</button>
-      <button type="button" class="${tab === 'birthday' ? 'active' : ''}" data-etab="birthday">🎂 Sinh nhật</button>
-      <button type="button" class="${tab === 'note' ? 'active' : ''}" data-etab="note">📝 Ghi chú</button>
+      <button type="button" class="${tab === 'gio' ? 'active' : ''}" data-etab="gio">Ngày giỗ</button>
+      <button type="button" class="${tab === 'birthday' ? 'active' : ''}" data-etab="birthday">Sinh nhật</button>
+      <button type="button" class="${tab === 'note' ? 'active' : ''}" data-etab="note">Ghi chú</button>
     </div>
 
     ${tab === 'note' ? `
@@ -2320,7 +2335,7 @@ function renderEvents() {
           const tuoi = tab === 'birthday' && e.year ? getTuoiMu(e.year, next?.year || nowVn.year) : null;
           return `
             <div class="item-card">
-              <div class="item-icon">${tab === 'gio' ? '🕯️' : '🎂'}</div>
+              <div class="item-icon">${tab === 'gio' ? ICONS.flame : ICONS.gift}</div>
               <div class="item-body">
                 <div class="item-title">${escapeHtml(e.title)}</div>
                 <div class="item-sub num">${e.calendarType === 'lunar' ? 'Âm lịch' : 'Dương lịch'}: ${pad2(e.day)}/${pad2(e.month)}${tuoi ? ` · ${tuoi} tuổi mụ` : ''}</div>
@@ -2408,17 +2423,17 @@ function renderEvents() {
 }
 
 const WMO = {
-  0: '☀️ Trời quang',
-  1: '🌤️ Ít mây',
-  2: '⛅ Có mây',
-  3: '☁️ Nhiều mây',
-  45: '🌫️ Sương mù',
-  51: '🌦️ Mưa phùn',
-  61: '🌧️ Mưa nhỏ',
-  63: '🌧️ Mưa vừa',
-  65: '🌧️ Mưa to',
-  80: '🌦️ Mưa rào',
-  95: '⛈️ Dông sét',
+  0: 'Trời quang',
+  1: 'Ít mây',
+  2: 'Có mây',
+  3: 'Nhiều mây',
+  45: 'Sương mù',
+  51: 'Mưa phùn',
+  61: 'Mưa nhỏ',
+  63: 'Mưa vừa',
+  65: 'Mưa to',
+  80: 'Mưa rào',
+  95: 'Dông sét',
 };
 
 async function loadWeather() {
@@ -2492,7 +2507,7 @@ function renderUtils() {
         <section class="card weather-hero">
           <div class="page-sub">${escapeHtml(w.name)}${w.offline ? ' · (bản lưu offline)' : ''}</div>
           <div class="weather-temp num">${w.current.temp}°C</div>
-          <div style="font-weight:700;margin-top:4px;">${WMO[w.current.code] || '☁️ Nhiều mây'}</div>
+          <div style="font-weight:700;margin-top:4px;">${WMO[w.current.code] || 'Nhiều mây'}</div>
           <div class="page-sub" style="margin-top:8px;">Cảm giác ${w.current.feels}°C · Độ ẩm ${w.current.humidity}% · Gió ${w.current.wind} km/h</div>
           <div class="page-sub" style="font-size:0.74rem;margin-top:4px;">Cập nhật: ${escapeHtml(w.at)}</div>
         </section>
@@ -2501,7 +2516,7 @@ function renderUtils() {
           ${w.daily.map((d) => `
             <div class="weather-day">
               <span class="num">${d.date.slice(8, 10)}/${d.date.slice(5, 7)}</span>
-              <span>${WMO[d.code] || '☁️ Nhiều mây'}</span>
+              <span>${WMO[d.code] || 'Nhiều mây'}</span>
               <span class="good-text num" style="text-align:right;">${d.rain}%</span>
               <span class="num" style="text-align:right;font-weight:700;">${d.min}°/${d.max}°</span>
             </div>
@@ -2520,10 +2535,10 @@ function renderUtils() {
       .sort((x, y) => y.score - x.score);
 
     body = `
-      <div class="ref-badge" style="margin-top:0;">ℹ️ Gợi ý tham khảo theo lịch pháp truyền thống Việt Nam.</div>
+      <div class="ref-badge" style="margin-top:0;">${ICONS.info}<span>Gợi ý tham khảo theo lịch pháp truyền thống Việt Nam.</span></div>
       <section class="card" style="display:flex;flex-direction:column;gap:10px;">
         <div class="form-grid">
-          <div class="field"><label for="a-purp">Mục đích</label><select class="select" id="a-purp"><option value="wedding" ${a.purpose === 'wedding' ? 'selected' : ''}>💍 Cưới hỏi</option><option value="groundbreaking" ${a.purpose === 'groundbreaking' ? 'selected' : ''}>🏠 Động thổ</option><option value="move_in" ${a.purpose === 'move_in' ? 'selected' : ''}>🔑 Nhập trạch</option></select></div>
+          <div class="field"><label for="a-purp">Mục đích</label><select class="select" id="a-purp"><option value="wedding" ${a.purpose === 'wedding' ? 'selected' : ''}>Cưới hỏi</option><option value="groundbreaking" ${a.purpose === 'groundbreaking' ? 'selected' : ''}>Động thổ</option><option value="move_in" ${a.purpose === 'move_in' ? 'selected' : ''}>Nhập trạch</option></select></div>
           <div class="field"><label for="a-month">Tháng</label><input class="input num" id="a-month" type="number" min="1" max="12" value="${a.month}" /></div>
           <div class="field"><label for="a-year">Năm</label><input class="input num" id="a-year" type="number" min="1900" max="2100" value="${a.year}" /></div>
         </div>
@@ -2555,7 +2570,7 @@ function renderUtils() {
       ${ftab === 'festivals'
         ? FESTIVALS_VN.map((f) => `
             <div class="card">
-              <div style="font-weight:700;color:var(--primary);">🏮 ${escapeHtml(f.name)}</div>
+              <div style="font-weight:700;color:var(--primary);">${escapeHtml(f.name)}</div>
               <div style="font-size:0.8rem;color:var(--accent);font-weight:700;margin:2px 0 6px;">${escapeHtml(f.timeLabel)} · ${escapeHtml(f.region)}</div>
               <div style="font-size:0.88rem;"><strong>Phong tục:</strong> ${escapeHtml(f.customs)}</div>
               <div class="page-sub" style="margin-top:4px;"><strong>Ý nghĩa:</strong> ${escapeHtml(f.meaning)}</div>
@@ -2583,7 +2598,7 @@ function renderUtils() {
           <h2 class="page-title" style="font-size:1.25rem;margin-top:12px;">${escapeHtml(active.title)}</h2>
           <div class="page-sub">${escapeHtml(active.occasion)}</div>
           <div class="prayer-text" style="font-size:${state.prayerSize}px;">${escapeHtml(active.content)}</div>
-          <div class="ref-badge">ℹ️ Văn khấn tham khảo theo nghi lễ truyền thống Việt Nam.</div>
+          <div class="ref-badge">${ICONS.info}<span>Văn khấn tham khảo theo nghi lễ truyền thống Việt Nam.</span></div>
         </section>
       `;
     } else {
@@ -2595,7 +2610,7 @@ function renderUtils() {
         <input class="input" id="p-search" placeholder="Tìm văn khấn (giỗ, mùng 1, giao thừa, động thổ...)" value="${escapeHtml(state.prayerQuery)}" />
         ${items.map((p) => `
           <button type="button" class="item-card" data-prayer="${p.id}" style="width:100%;text-align:left;cursor:pointer;">
-            <div class="item-icon">📖</div>
+            <div class="item-icon">${ICONS.book}</div>
             <div class="item-body">
               <div class="item-title">${escapeHtml(p.title)}</div>
               <div class="item-sub">${escapeHtml(p.category)} · ${escapeHtml(p.occasion)}</div>
@@ -2616,7 +2631,7 @@ function renderUtils() {
       <section class="card">
         <div style="font-weight:700;margin-bottom:4px;">Thêm ra màn hình chính (như app thật)</div>
         <div class="page-sub" style="margin-bottom:10px;">Cài phím tắt toàn màn hình trên iPhone (Safari) hoặc Android (Chrome) để mở nhanh và dùng offline.</div>
-        <button class="btn btn-primary btn-sm" id="btn-install-settings" type="button">📲 Thêm ra màn hình chính</button>
+        <button class="btn btn-primary btn-sm" id="btn-install-settings" type="button">${ICONS.download}<span>Thêm ra màn hình chính</span></button>
       </section>
       <section class="card">
         <div style="font-weight:700;margin-bottom:4px;">Lịch Việt Pro Web (GitHub Pages)</div>
@@ -2630,11 +2645,11 @@ function renderUtils() {
     <h1 class="page-title">Tiện ích</h1>
     <div class="btn-row">
       ${[
-        ['weather', '🌦️ Thời tiết'],
-        ['auspicious', '💍 Xem ngày'],
-        ['festivals', '🏮 Lễ hội'],
-        ['prayer', '📖 Văn khấn'],
-        ['settings', '⚙️ Cài đặt'],
+        ['weather', 'Thời tiết'],
+        ['auspicious', 'Xem ngày'],
+        ['festivals', 'Lễ hội'],
+        ['prayer', 'Văn khấn'],
+        ['settings', 'Cài đặt'],
       ].map(([k, l]) => `<button type="button" class="btn ${sub === k ? 'btn-primary' : 'btn-outline'} btn-sm" data-usub="${k}">${l}</button>`).join('')}
     </div>
     ${body}
@@ -2790,7 +2805,7 @@ function openInstallPrompt() {
     body.innerHTML = `
       <div>Nhấn nút <strong>Cài đặt ngay</strong> bên dưới để thêm biểu tượng <strong>Lịch Việt Pro</strong> ra màn hình chính và dùng offline toàn màn hình.</div>
     `;
-    actionBtn.textContent = '📲 Cài đặt ngay';
+    actionBtn.textContent = 'Cài đặt ngay';
     actionBtn.onclick = async () => {
       try {
         deferredInstallPrompt.prompt();
@@ -2805,9 +2820,9 @@ function openInstallPrompt() {
   } else if (p.isIOS) {
     body.innerHTML = `
       ${!p.isSafari ? `<div class="install-warn">Bạn đang mở trong trình duyệt khác / ứng dụng chat. Hãy bấm <strong>Sao chép link</strong> rồi mở bằng <strong>Safari</strong> để thêm icon ra màn hình chính iPhone.</div>` : ''}
-      <div class="install-step"><span class="step-num">1</span><div>Chạm nút <strong>Chia sẻ</strong> <span aria-hidden="true">⬆️</span> (biểu tượng ô vuông có mũi tên hướng lên) ở thanh dưới cùng của <strong>Safari</strong>.</div></div>
-      <div class="install-step"><span class="step-num">2</span><div>Cuộn xuống chọn <strong>Thêm vào MH chính</strong> (<em>Add to Home Screen</em>) ➕.</div></div>
-      <div class="install-step"><span class="step-num">3</span><div>Nhấn <strong>Thêm</strong> (<em>Add</em>) ở góc trên phải. Biểu tượng <strong>Lịch Việt Pro</strong> sẽ xuất hiện và mở toàn màn hình như app thật!</div></div>
+      <div class="install-step"><span class="step-num">1</span><div>Chạm nút <strong>Chia sẻ</strong> (${ICONS.share} ô vuông có mũi tên lên) ở thanh dưới cùng của <strong>Safari</strong>.</div></div>
+      <div class="install-step"><span class="step-num">2</span><div>Cuộn xuống chọn <strong>Thêm vào MH chính</strong> (<em>Add to Home Screen</em>) ${ICONS.plusBox}.</div></div>
+      <div class="install-step"><span class="step-num">3</span><div>Nhấn <strong>Thêm</strong> (<em>Add</em>) ở góc trên phải. Biểu tượng <strong>Lịch Việt Pro</strong> sẽ xuất hiện và mở toàn màn hình như app thật.</div></div>
     `;
   } else if (p.isAndroid) {
     body.innerHTML = `
@@ -2818,8 +2833,8 @@ function openInstallPrompt() {
     `;
   } else {
     body.innerHTML = `
-      <div class="install-step"><span class="step-num">1</span><div>Trên máy tính (Chrome/Edge): nhấn biểu tượng <strong>Cài đặt</strong> ⊕ ở bên phải thanh địa chỉ.</div></div>
-      <div class="install-step"><span class="step-num">2</span><div>Trên <strong>iPhone</strong>: mở link này bằng <strong>Safari</strong> → nhấn <strong>Chia sẻ ⬆️</strong> → <strong>Thêm vào MH chính</strong>.</div></div>
+      <div class="install-step"><span class="step-num">1</span><div>Trên máy tính (Chrome/Edge): nhấn biểu tượng <strong>Cài đặt</strong> ở bên phải thanh địa chỉ.</div></div>
+      <div class="install-step"><span class="step-num">2</span><div>Trên <strong>iPhone</strong>: mở link này bằng <strong>Safari</strong> → nhấn <strong>Chia sẻ</strong> ${ICONS.share} → <strong>Thêm vào MH chính</strong>.</div></div>
     `;
   }
 
