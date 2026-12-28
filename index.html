@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#B8292F" />
+  <meta name="description" content="Lịch Việt Pro — Xem âm lịch, dương lịch Việt Nam chuẩn xác (UTC+7), Can Chi, 24 Tiết khí, Giờ Hoàng Đạo, Đổi ngày, Nhắc giỗ, Lễ hội, Thời tiết & Văn khấn miễn phí." />
+  <title>Lịch Việt Pro — Lịch Âm Dương Việt Nam chuẩn (UTC+7)</title>
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" aria-label="Điều hướng chính">
+      <div class="brand">
+        <img src="./icon-192.png" alt="Lịch Việt Pro" />
+        <div>
+          <div class="brand-title">Lịch Việt Pro</div>
+          <div class="brand-sub">Chuẩn âm lịch VN (UTC+7)</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="sidebar-nav"></nav>
+
+      <div class="sidebar-footer">
+        <div class="quick-toggles">
+          <button class="icon-chip" id="btn-theme-side" type="button">🌙 Tối</button>
+          <button class="icon-chip" id="btn-font-side" type="button">A+</button>
+        </div>
+        <div>Miễn phí · Hoạt động offline (PWA)</div>
+        <div>© 2026 Nguyễn Đức Ngọc</div>
+      </div>
+    </aside>
+
+    <!-- Mobile Header -->
+    <header class="mobile-topbar">
+      <div class="brand" style="padding:0;">
+        <img src="./icon-192.png" alt="Lịch Việt Pro" style="width:36px;height:36px;" />
+        <div>
+          <div class="brand-title" style="font-size:1rem;">Lịch Việt Pro</div>
+          <div class="brand-sub">UTC+7 · Miễn phí</div>
+        </div>
+      </div>
+      <div class="btn-row" style="gap:6px;">
+        <button class="circle-btn" id="btn-font-mob" type="button" aria-label="Chữ lớn" style="width:38px;height:38px;font-size:0.82rem;font-weight:700;">A+</button>
+        <button class="circle-btn" id="btn-theme-mob" type="button" aria-label="Đổi giao diện sáng tối" style="width:38px;height:38px;font-size:1rem;">🌙</button>
+      </div>
+    </header>
+
+    <!-- Main View -->
+    <main class="main">
+      <div class="container" id="app-root">
+        <div class="card empty-state">Đang tải Lịch Việt Pro…</div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Thanh điều hướng"></nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script defer src="./app.js"></script>
+</body>
+</html>
