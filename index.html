@@ -4,6 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#B8292F" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Lịch Việt Pro" />
   <meta name="description" content="Lịch Việt Pro — Xem âm lịch, dương lịch Việt Nam chuẩn xác (UTC+7), Can Chi, 24 Tiết khí, Giờ Hoàng Đạo, Đổi ngày, Nhắc giỗ, Lễ hội, Thời tiết & Văn khấn miễn phí." />
   <title>Lịch Việt Pro — Lịch Âm Dương Việt Nam chuẩn (UTC+7)</title>
   <link rel="icon" type="image/png" href="./favicon.png" />
@@ -29,6 +33,7 @@
       <nav class="nav-list" id="sidebar-nav"></nav>
 
       <div class="sidebar-footer">
+        <button class="btn btn-primary btn-sm" id="btn-install-side" type="button" style="width:100%;">📲 Thêm ra MH chính</button>
         <div class="quick-toggles">
           <button class="icon-chip" id="btn-theme-side" type="button">🌙 Tối</button>
           <button class="icon-chip" id="btn-font-side" type="button">A+</button>
@@ -47,9 +52,10 @@
           <div class="brand-sub">UTC+7 · Miễn phí</div>
         </div>
       </div>
-      <div class="btn-row" style="gap:6px;">
-        <button class="circle-btn" id="btn-font-mob" type="button" aria-label="Chữ lớn" style="width:38px;height:38px;font-size:0.82rem;font-weight:700;">A+</button>
-        <button class="circle-btn" id="btn-theme-mob" type="button" aria-label="Đổi giao diện sáng tối" style="width:38px;height:38px;font-size:1rem;">🌙</button>
+      <div class="btn-row" style="gap:6px;align-items:center;">
+        <button class="btn btn-primary btn-sm" id="btn-install-mob" type="button" style="padding:0 10px;min-height:34px;font-size:0.74rem;border-radius:999px;">📲 Cài app</button>
+        <button class="circle-btn" id="btn-font-mob" type="button" aria-label="Chữ lớn" style="width:36px;height:36px;font-size:0.78rem;font-weight:700;">A+</button>
+        <button class="circle-btn" id="btn-theme-mob" type="button" aria-label="Đổi giao diện sáng tối" style="width:36px;height:36px;font-size:0.95rem;">🌙</button>
       </div>
     </header>
 
@@ -63,6 +69,27 @@
 
   <!-- Mobile Bottom Navigation -->
   <nav class="bottom-nav" id="bottom-nav" aria-label="Thanh điều hướng"></nav>
+
+  <!-- Install / Add to Home Screen Modal -->
+  <div class="modal-backdrop" id="install-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="install-title">
+      <div class="modal-head">
+        <div class="brand" style="padding:0;gap:10px;">
+          <img src="./icon-192.png" alt="Lịch Việt Pro" style="width:40px;height:40px;border-radius:10px;" />
+          <div>
+            <div id="install-title" style="font-weight:700;font-size:1rem;color:var(--text);">Cài Lịch Việt Pro như App</div>
+            <div class="brand-sub">Toàn màn hình · Offline · Miễn phí</div>
+          </div>
+        </div>
+        <button class="circle-btn" id="install-close" type="button" aria-label="Đóng" style="width:36px;height:36px;font-size:1.1rem;">✕</button>
+      </div>
+      <div id="install-body" class="modal-body"></div>
+      <div class="modal-foot">
+        <button class="btn btn-outline btn-sm" id="install-copy" type="button" style="flex:1;">📋 Sao chép link</button>
+        <button class="btn btn-primary btn-sm" id="install-action" type="button" style="flex:1;">Đã hiểu</button>
+      </div>
+    </div>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

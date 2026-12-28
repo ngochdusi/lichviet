@@ -1948,6 +1948,16 @@ function renderToday() {
       </div>
     </section>
 
+    ${!isStandaloneApp() ? `
+    <section class="install-cta-banner">
+      <div style="font-size:1.55rem;">📲</div>
+      <div style="flex:1;min-width:0;">
+        <div style="font-weight:700;color:var(--primary);font-size:0.9rem;">Thêm Lịch Việt Pro ra màn hình chính</div>
+        <div class="page-sub" style="font-size:0.78rem;">Mở nhanh toàn màn hình như app thật trên iPhone & Android</div>
+      </div>
+      <button class="btn btn-primary btn-sm" id="btn-install-banner" type="button">Hướng dẫn</button>
+    </section>` : ''}
+
     ${upcoming.length ? `
     <section class="card">
       <div class="page-head" style="margin-bottom:8px;">
@@ -1993,6 +2003,8 @@ function renderToday() {
   if (tBtn) tBtn.onclick = () => { state.selected = { day: nowVn.day, month: nowVn.month, year: nowVn.year }; render(); };
   const goEvt = document.getElementById('go-events');
   if (goEvt) goEvt.onclick = () => { state.route = 'events'; render(); };
+  const instBanner = document.getElementById('btn-install-banner');
+  if (instBanner) instBanner.onclick = openInstallPrompt;
 }
 
 function shiftSelected(delta) {
@@ -2602,6 +2614,11 @@ function renderUtils() {
         <div class="switch-row"><span>Hiệu ứng mùa lễ hội</span><input type="checkbox" id="s-fx" ${state.settings.seasonalEffects ? 'checked' : ''} style="width:20px;height:20px;" /></div>
       </section>
       <section class="card">
+        <div style="font-weight:700;margin-bottom:4px;">Thêm ra màn hình chính (như app thật)</div>
+        <div class="page-sub" style="margin-bottom:10px;">Cài phím tắt toàn màn hình trên iPhone (Safari) hoặc Android (Chrome) để mở nhanh và dùng offline.</div>
+        <button class="btn btn-primary btn-sm" id="btn-install-settings" type="button">📲 Thêm ra màn hình chính</button>
+      </section>
+      <section class="card">
         <div style="font-weight:700;margin-bottom:4px;">Lịch Việt Pro Web (GitHub Pages)</div>
         <div class="page-sub">Phát triển bởi Nguyễn Đức Ngọc · Bản quyền © 2026</div>
         <div class="page-sub" style="margin-top:6px;">Miễn phí · Tính toán trực tiếp trên trình duyệt theo giờ Việt Nam (UTC+7) · Hoạt động offline sau lần mở đầu tiên.</div>
@@ -2682,6 +2699,8 @@ function renderUtils() {
     bind('s-mon', 'weekStartsMonday');
     bind('s-23h', 'changeDayAt23h');
     bind('s-fx', 'seasonalEffects');
+    const instSet = document.getElementById('btn-install-settings');
+    if (instSet) instSet.onclick = openInstallPrompt;
   }
 }
 
@@ -2725,6 +2744,120 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
+// --- Install / Add-to-Home-Screen (iPhone Safari + Android Chrome) ---
+let deferredInstallPrompt = null;
+
+function isStandaloneApp() {
+  return (
+    window.matchMedia?.('(display-mode: standalone)')?.matches ||
+    window.navigator.standalone === true
+  );
+}
+
+function detectPlatform() {
+  const ua = navigator.userAgent || '';
+  const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isInApp = /Zalo|FBAN|FBAV|Instagram|Line|MicroMessenger|Messenger/i.test(ua);
+  const isSafari = isIOS && /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua) && !isInApp;
+  const isAndroid = /Android/i.test(ua);
+  return { isIOS, isSafari, isInApp, isAndroid };
+}
+
+function updateInstallButtons() {
+  const hide = isStandaloneApp();
+  ['btn-install-side', 'btn-install-mob'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = hide ? 'none' : '';
+  });
+}
+
+function openInstallPrompt() {
+  const modal = document.getElementById('install-modal');
+  const body = document.getElementById('install-body');
+  const actionBtn = document.getElementById('install-action');
+  if (!modal || !body || !actionBtn) return;
+
+  if (isStandaloneApp()) {
+    showToast('Lịch Việt Pro đã được thêm ra màn hình chính!');
+    return;
+  }
+
+  const p = detectPlatform();
+  actionBtn.textContent = 'Đã hiểu';
+  actionBtn.onclick = closeInstallModal;
+
+  if (deferredInstallPrompt) {
+    body.innerHTML = `
+      <div>Nhấn nút <strong>Cài đặt ngay</strong> bên dưới để thêm biểu tượng <strong>Lịch Việt Pro</strong> ra màn hình chính và dùng offline toàn màn hình.</div>
+    `;
+    actionBtn.textContent = '📲 Cài đặt ngay';
+    actionBtn.onclick = async () => {
+      try {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        closeInstallModal();
+        updateInstallButtons();
+      } catch {
+        closeInstallModal();
+      }
+    };
+  } else if (p.isIOS) {
+    body.innerHTML = `
+      ${!p.isSafari ? `<div class="install-warn">Bạn đang mở trong trình duyệt khác / ứng dụng chat. Hãy bấm <strong>Sao chép link</strong> rồi mở bằng <strong>Safari</strong> để thêm icon ra màn hình chính iPhone.</div>` : ''}
+      <div class="install-step"><span class="step-num">1</span><div>Chạm nút <strong>Chia sẻ</strong> <span aria-hidden="true">⬆️</span> (biểu tượng ô vuông có mũi tên hướng lên) ở thanh dưới cùng của <strong>Safari</strong>.</div></div>
+      <div class="install-step"><span class="step-num">2</span><div>Cuộn xuống chọn <strong>Thêm vào MH chính</strong> (<em>Add to Home Screen</em>) ➕.</div></div>
+      <div class="install-step"><span class="step-num">3</span><div>Nhấn <strong>Thêm</strong> (<em>Add</em>) ở góc trên phải. Biểu tượng <strong>Lịch Việt Pro</strong> sẽ xuất hiện và mở toàn màn hình như app thật!</div></div>
+    `;
+  } else if (p.isAndroid) {
+    body.innerHTML = `
+      ${p.isInApp ? `<div class="install-warn">Bạn đang mở trong trình duyệt của ứng dụng chat. Hãy mở bằng <strong>Chrome</strong> để cài shortcut đẹp nhất.</div>` : ''}
+      <div class="install-step"><span class="step-num">1</span><div>Chạm biểu tượng menu <strong>⋮</strong> ở góc trên phải trình duyệt <strong>Chrome</strong>.</div></div>
+      <div class="install-step"><span class="step-num">2</span><div>Chọn <strong>Cài đặt ứng dụng</strong> hoặc <strong>Thêm vào màn hình chính</strong>.</div></div>
+      <div class="install-step"><span class="step-num">3</span><div>Xác nhận <strong>Thêm / Cài đặt</strong> để mở Lịch Việt Pro toàn màn hình như app!</div></div>
+    `;
+  } else {
+    body.innerHTML = `
+      <div class="install-step"><span class="step-num">1</span><div>Trên máy tính (Chrome/Edge): nhấn biểu tượng <strong>Cài đặt</strong> ⊕ ở bên phải thanh địa chỉ.</div></div>
+      <div class="install-step"><span class="step-num">2</span><div>Trên <strong>iPhone</strong>: mở link này bằng <strong>Safari</strong> → nhấn <strong>Chia sẻ ⬆️</strong> → <strong>Thêm vào MH chính</strong>.</div></div>
+    `;
+  }
+
+  modal.hidden = false;
+}
+
+function closeInstallModal() {
+  const modal = document.getElementById('install-modal');
+  if (modal) modal.hidden = true;
+}
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  updateInstallButtons();
+});
+
+window.addEventListener('appinstalled', () => {
+  deferredInstallPrompt = null;
+  updateInstallButtons();
+  showToast('Đã cài Lịch Việt Pro ra màn hình chính!');
+});
+
+document.getElementById('btn-install-side')?.addEventListener('click', openInstallPrompt);
+document.getElementById('btn-install-mob')?.addEventListener('click', openInstallPrompt);
+document.getElementById('install-close')?.addEventListener('click', closeInstallModal);
+document.getElementById('install-modal')?.addEventListener('click', (e) => {
+  if (e.target.id === 'install-modal') closeInstallModal();
+});
+document.getElementById('install-copy')?.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(window.location.href);
+    showToast('Đã sao chép link Lịch Việt Pro');
+  } catch {
+    showToast('Không sao chép được — hãy copy link trên thanh địa chỉ');
+  }
+});
+
 // Register offline Service Worker (works under github.io/<repo>/ subpath)
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
@@ -2733,6 +2866,7 @@ if ('serviceWorker' in navigator) {
 }
 
 applyPrefs();
+updateInstallButtons();
 render();
 
 })();
